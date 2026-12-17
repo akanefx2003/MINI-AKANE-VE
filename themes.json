@@ -1,0 +1,14 @@
+{
+  "_help": "One theme = one character. \"image\" = direct https link to the picture shown with the menu and command replies. \"profile\" = direct https link for the bot profile picture (empty = same as image). {t} = text inside the frames. The first theme is the default.",
+  "themes": [
+    {
+      "key": "blackclover",
+      "label": "Black Clover (default)",
+      "image": "",
+      "profile": "",
+      "head": "┠─ {t}",
+      "item": "┣ ⌬ {t}",
+      "end": "╰────────────⊷"
+    }
+  ]
+}
