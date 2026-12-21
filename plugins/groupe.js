@@ -4,16 +4,16 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const T = {
-    desc: 'Outils de gestion de groupe',
-    groupOnly: '❌ COMMANDE RÉSERVÉE AUX GROUPES', adminsOnly: '❌ RÉSERVÉ AUX ADMINS', attention: 'Attention tout le monde',
-    kickUsage: (p) => [`│ *Usage : ${p}kick @membre*`, `│ *ou réponds à son message*`],
-    removed: 'MEMBRE(S) RETIRÉ(S)', noMember: 'Aucun membre à retirer',
-    needAdmin: '❌ Impossible : le bot doit être admin',
-    autoStatus: (e, tz) => [`│ *🕐 Ouverture : ${e.open}*`, `│ *🔒 Fermeture : ${e.close}*`, `│ *Fuseau : ${tz}*`],
-    autoNone: [`│ *⏰ AUTOMUTE désactivé*`],
-    autoUsage: (p) => [`│`, `│ *${p}automute 08:30,22:00*`, `│ *(ouverture 08:30, fermeture 22:00)*`, `│ *${p}automute 08:30 22:00*`, `│ *${p}automute 07:00-22:45*`, `│ *${p}automute off pour arrêter*`],
-    autoOff: '✅ AUTOMUTE DÉSACTIVÉ', autoOn: '✅ AUTOMUTE ACTIVÉ', autoBad: '❌ Horaires invalides',
-    revoked: '♻️ ANCIEN LIEN RÉVOQUÉ', newLink: 'nouveau lien généré', join: '👋🏻 Rejoins notre groupe !', inviteTitle: '🔗 LIEN D’INVITATION'
+    desc: 'Group management tools',
+    groupOnly: '❌ GROUP ONLY COMMAND', adminsOnly: '❌ ADMINS ONLY', attention: 'Attention everyone',
+    kickUsage: (p) => [`│ *Usage : ${p}kick @member*`, `│ *or reply to their message*`],
+    removed: 'MEMBER(S) REMOVED', noMember: 'No member to remove',
+    needAdmin: '❌ Failed: the bot must be admin',
+    autoStatus: (e, tz) => [`│ *🕐 Opens : ${e.open}*`, `│ *🔒 Closes : ${e.close}*`, `│ *Timezone : ${tz}*`],
+    autoNone: [`│ *⏰ AUTOMUTE disabled*`],
+    autoUsage: (p) => [`│`, `│ *${p}automute 08:30,22:00*`, `│ *(opens 08:30, closes 22:00)*`, `│ *${p}automute 08:30 22:00*`, `│ *${p}automute 07:00-22:45*`, `│ *${p}automute off to stop*`],
+    autoOff: '✅ AUTOMUTE DISABLED', autoOn: '✅ AUTOMUTE ENABLED', autoBad: '❌ Invalid times',
+    revoked: '♻️ OLD LINK REVOKED', newLink: 'new link generated', join: '👋🏻 Join our group!', inviteTitle: '🔗 INVITE LINK'
 };
 
 const IMG_CLOSED = 'https://tinyurl.com/26x2emsj';   // envoyée quand le groupe est fermé
