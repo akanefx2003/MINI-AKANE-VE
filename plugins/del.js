@@ -1,11 +1,11 @@
 // plugins/del.js
 //
-//   {prefix}del              (en réponse) -> supprime ce message
-//   {prefix}delall @membre   (ou en réponse) -> supprime tous ses messages mémorisés
+//   {prefix}del              (as a reply) -> deletes that message
+//   {prefix}delall @member   (or as a reply) -> deletes all their stored messages
 
-const MAX_STORE = 1000; // messages mémorisés par groupe
+const MAX_STORE = 1000; // stored messages per group
 
-const _history = new Map(); // groupe -> [{ key, ids }]
+const _history = new Map(); // group -> [{ key, ids }]
 
 const _num      = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 const _ids      = (p) => [p.id, p.lid, p.phoneNumber].filter(Boolean).map(_num);
@@ -24,11 +24,11 @@ async function _del(client, chat, key) {
 export default {
     name: 'del',
     version: '1.0.0',
-    description: 'Supprime les messages d\'un membre',
+    description: 'Deletes a member\'s messages',
     commands: ['del', 'delall'],
     category: 'groupe',
 
-    // Mémorise qui a envoyé quoi, pour "delall"
+    // Remembers who sent what, for "delall"
     async onMessage(client, message) {
         const key = message.key;
         const chat = key?.remoteJid;
@@ -45,7 +45,7 @@ export default {
 
     async handler(client, message) {
         const chat = message.key.remoteJid;
-        if (!chat.endsWith('@g.us')) return say(client, chat, '> *Commande réservée aux groupes.*');
+        if (!chat.endsWith('@g.us')) return say(client, chat, '> *This command only works in groups.*');
 
         let meta;
         try { meta = await client.groupMetadata(chat); } catch { return; }
@@ -57,8 +57,8 @@ export default {
         const allowed  = message.key.fromMe || admins.some((p) => _ids(p).some((n) => senderNums.includes(n)));
         const botAdmin = admins.some((p) => _ids(p).some((n) => botNums.includes(n)));
 
-        if (!allowed) return say(client, chat, '> *Commande réservée aux admins.*');
-        if (!botAdmin) return say(client, chat, '> *Je ne suis pas admin dans ce groupe.*');
+        if (!allowed) return say(client, chat, '> *This command is for admins only.*');
+        if (!botAdmin) return say(client, chat, '> *I am not an admin in this group.*');
 
         const ctx    = message.message?.extendedTextMessage?.contextInfo || {};
         const all    = /delall/i.test(_text(message).trim().split(/\s+/)[0]);
@@ -71,15 +71,15 @@ export default {
             fromMe: botNums.includes(_num(ctx.participant))
         };
 
-        // del : un seul message
+        // del: a single message
         if (!all) {
-            if (!quoted) return say(client, chat, '> *Réponds au message à supprimer.*');
+            if (!quoted) return say(client, chat, '> *Reply to the message you want to delete.*');
             await _del(client, chat, quoted);
             return _del(client, chat, message.key);
         }
 
-        // delall : tous les messages de la personne
-        if (!target) return say(client, chat, '> *Mentionne la personne ou réponds à son message.*');
+        // delall: all of the person's messages
+        if (!target) return say(client, chat, '> *Mention the person or reply to their message.*');
 
         const member = meta.participants.find((p) => _ids(p).includes(_num(target)));
         const targetNums = member ? _ids(member) : [_num(target)];
@@ -89,7 +89,7 @@ export default {
             .filter((x) => x.key.id !== message.key.id && x.ids.some((n) => targetNums.includes(n)))
             .map((x) => x.key);
 
-        // Le message cité, même s'il date d'avant le démarrage
+        // The quoted message, even if it was sent before startup
         if (quoted && targetNums.includes(_num(ctx.participant)) && !keys.some((k) => k.id === quoted.id)) {
             keys.push(quoted);
         }
