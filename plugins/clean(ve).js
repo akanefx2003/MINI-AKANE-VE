@@ -4,7 +4,7 @@
 export default {
     name: 'clean',
     version: '2.0.0',
-    description: 'clean the discussion',
+    description: 'Efface la discussion',
     commands: ['clean'],
     category: 'groupe',
 
