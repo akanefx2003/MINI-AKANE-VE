@@ -3,7 +3,13 @@
 The bot only (without the deployment site).
 
 ## Run
-```
+```<div align="center">
+
+<img src="./banner.svg" alt="mini-akane" width="100%">
+
+<br><br>
+
+<a href="https://mini-akane-web-session.onrender.com"><img src="https://img.shields.io/badge/DEPLOY-16a34a?sty
 npm install
 OWNER_NUMBER=33612345678 node index.js
 ```
